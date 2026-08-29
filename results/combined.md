@@ -1,6 +1,6 @@
 # TinyFn benchmark results
 
-Generated: 2026-08-29T18:21:04+00:00
+Generated: 2026-08-29T18:31:25+00:00
 Tasks: 40  ·  Models: 8
 
 ## Accuracy
@@ -18,7 +18,7 @@ Tasks: 40  ·  Models: 8
 | google/gemini-3.7-flash | baseline | 36/40 | 90% |
 | google/gemini-3.7-flash | tinyfn | 40/40 | 100% |
 | openai/gpt-5.4-mini | baseline | 23/40 | 57% |
-| openai/gpt-5.4-mini | tinyfn | 38/40 | 95% |
+| openai/gpt-5.4-mini | tinyfn | 40/40 | 100% |
 | openai/gpt-5.5 | baseline | 38/40 | 95% |
 | openai/gpt-5.5 | tinyfn | 40/40 | 100% |
 | x-ai/grok-4.6 | baseline | 36/40 | 90% |
@@ -35,8 +35,8 @@ Tasks: 40  ·  Models: 8
 | add-days | datetime | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | iso-week-number | datetime | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | day-of-year | datetime | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| tz-convert-dst | time | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ |
-| tz-convert-summer | time | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ |
+| tz-convert-dst | time | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| tz-convert-summer | time | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | business-days | time | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | md5 | hash | ❌ | ✅ | ❌ | ✅ | ❌ | ✅ | ❌ | ✅ | ❌ | ✅ | ❌ | ✅ | ❌ | ✅ | ❌ | ✅ |
 | sha256 | hash | ❌ | ✅ | ❌ | ✅ | ❌ | ✅ | ❌ | ✅ | ❌ | ✅ | ❌ | ✅ | ❌ | ✅ | ❌ | ✅ |

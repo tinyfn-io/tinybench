@@ -26,13 +26,15 @@ Live results: **[tinyfn.io/tinybench](https://tinyfn.io/tinybench)**
 | anthropic/claude-sonnet-5 | 36/40 · 90% | **40/40 · 100%** |
 | google/gemini-3.7-flash | 36/40 · 90% | **40/40 · 100%** |
 | x-ai/grok-4.6 | 36/40 · 90% | **40/40 · 100%** |
-| openai/gpt-5.4-mini | 23/40 · 58% | 38/40 · 95% |
+| openai/gpt-5.4-mini | 23/40 · 58% | **40/40 · 100%** |
 | anthropic/claude-haiku-4.5 | 22/40 · 55% | **40/40 · 100%** |
 
-Aggregate: **82.8% unaided → 99.4% with tools.** All 8 models fabricated both
-MD5 and SHA-256 digests unaided (0/8 on each). The two tool-condition misses
-traced to a timezone bug the benchmark itself caught in TinyFn's
-`time/convert` endpoint (silent UTC fallback for IANA names — since fixed).
+Aggregate: **82.8% unaided → 100% with tools.** All 8 models fabricated both
+MD5 and SHA-256 digests unaided (0/8 on each). The initial run's only two
+tool-condition misses traced to a timezone bug the benchmark itself caught in
+TinyFn's `time/convert` endpoint (silent UTC fallback for IANA names); after
+fixing and redeploying, those evaluations were rerun and passed
+(`results/run-20260829T183057Z.json`).
 
 Raw per-evaluation results (every prompt, answer, tool-call count, and error)
 are in [`results/`](results/); `results/combined.md` has the merged

@@ -1,0 +1,28 @@
+[
+  {
+    "model": "openai/gpt-5.4-mini",
+    "condition": "tinyfn",
+    "task_id": "tz-convert-dst",
+    "category": "time",
+    "expected": "2024-03-10 15:30",
+    "answer": "2024-03-10 15:30",
+    "raw_output": "2024-03-10 15:30\n\nANSWER: 2024-03-10 15:30",
+    "correct": true,
+    "tool_calls": 1,
+    "error": null,
+    "duration_s": 2.94
+  },
+  {
+    "model": "openai/gpt-5.4-mini",
+    "condition": "tinyfn",
+    "task_id": "tz-convert-summer",
+    "category": "time",
+    "expected": "2025-07-04 03:15",
+    "answer": "2025-07-04 03:15",
+    "raw_output": "ANSWER: 2025-07-04 03:15",
+    "correct": true,
+    "tool_calls": 1,
+    "error": null,
+    "duration_s": 2.82
+  }
+]
