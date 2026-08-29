@@ -155,6 +155,27 @@ async def run_one(model_name: str, condition: str, task: Task,
         )
 
 
+def infra_error_report(results: list[RunResult]) -> str | None:
+    """Describe infrastructure failures that would corrupt the scores.
+
+    A run that exhausts its OpenRouter credits mid-flight returns HTTP 402 for
+    every later call, which scores identically to a model getting everything
+    wrong. Those runs must never be published as results.
+    """
+    errored = [r for r in results if r.error]
+    if not errored:
+        return None
+    lines = [f"{len(errored)} of {len(results)} evaluations failed with errors "
+             "— these are NOT model failures and must not be scored:"]
+    by_kind: dict[str, int] = defaultdict(int)
+    for r in errored:
+        kind = "payment/credits (HTTP 402)" if "402" in r.error else r.error.split(":")[0]
+        by_kind[kind] += 1
+    for kind, n in sorted(by_kind.items(), key=lambda kv: -kv[1]):
+        lines.append(f"  {n:4d}x {kind}")
+    return "\n".join(lines)
+
+
 def summarize(results: list[RunResult]) -> str:
     """Build a markdown summary: per model×condition accuracy + task matrix."""
     lines = ["# TinyFn benchmark results", ""]
@@ -271,6 +292,9 @@ async def main() -> None:
 
     console.print()
     print_summary(results, console)
+    report = infra_error_report(results)
+    if report:
+        console.print(f"\n[bold red]{report}[/bold red]")
     console.print(f"\nDetailed results: {json_path}")
     console.print(f"Markdown summary: {md_path}")
 
